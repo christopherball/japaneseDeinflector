@@ -89,7 +89,7 @@ Vite is configured with:
 - `base: '/'` during `vite serve`
 - `base: './'` during `vite build`
 
-That means the built app uses relative asset URLs, so serving `dist/` directly works both for local static servers and for GitHub Pages-style project paths.
+That means the built app uses relative asset URLs, so serving `dist/` directly works both for local static servers and when the bundle is hosted from a subdirectory.
 
 ## Lexicon Data
 
@@ -220,26 +220,6 @@ Main test files:
 - `src/morphology/__tests__/engine.test.ts`
 - `src/app/App.test.tsx`
 
-## Deployment
-
-This repository includes a GitHub Pages workflow:
-
-`.github/workflows/deploy.yml`
-
-The workflow:
-
-1. checks out the repository
-2. installs dependencies with `npm ci`
-3. runs `npm run test:run`
-4. runs `npm run build`
-5. uploads `dist/` as the Pages artifact
-
-That means:
-
-- GitHub Pages deployment happens from fresh source
-- committed `dist/` artifacts are not required
-- the current repository setup expects `dist/` to stay generated and ignored
-
 ## Recommended Source-Control Contents
 
 Before pushing, the important files to keep are:
@@ -252,7 +232,6 @@ Before pushing, the important files to keep are:
 - `vite.config.ts`
 - `tsconfig.json`
 - `README.md`
-- GitHub workflow files if you want Pages deployment
 
 Generated files you typically should not commit:
 
