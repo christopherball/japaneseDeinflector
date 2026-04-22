@@ -24,7 +24,7 @@ function emptyResult(): AnalysisResult {
 }
 
 export function App() {
-  const [input, setInput] = useLocalStorageState('morph-explorer-input', builtInExamples[0].input);
+  const [input, setInput] = useLocalStorageState('morph-explorer-input', '');
   const [lexiconIndex, setLexiconIndex] = useState<LexiconIndex | undefined>();
   const [analysis, setAnalysis] = useState<AnalysisResult>(emptyResult);
   const [loadingError, setLoadingError] = useState<string | undefined>();

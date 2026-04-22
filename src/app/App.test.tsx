@@ -27,10 +27,14 @@ afterEach(() => {
 
 describe('App smoke tests', () => {
   it('renders compact analyses without a duplicated selected-path summary', async () => {
+    const user = userEvent.setup();
     render(<App />);
 
+    const input = await screen.findByLabelText(/Type inflected form here/i);
     const results = await screen.findByRole('region', { name: 'Analysis results' });
-    expect(await screen.findByDisplayValue('やめとけ')).toBeInTheDocument();
+    await user.type(input, 'やめとけ');
+
+    expect(input).toHaveValue('やめとけ');
     expect((await screen.findAllByText('やめる')).length).toBeGreaterThan(0);
     const headwords = Array.from(results.querySelectorAll('.entry-headword')).map(
       (element) => element.textContent ?? ''
@@ -123,11 +127,7 @@ describe('App smoke tests', () => {
   });
 
   it('shows the updated blank-search guidance when nothing is typed', async () => {
-    const user = userEvent.setup();
     render(<App />);
-
-    const input = await screen.findByLabelText(/Type inflected form here/i);
-    await user.clear(input);
 
     await waitFor(() => {
       expect(screen.queryByText('No deinflection path found.')).not.toBeInTheDocument();
@@ -193,9 +193,12 @@ describe('App smoke tests', () => {
   });
 
   it('shows verb valency in the grammar line', async () => {
+    const user = userEvent.setup();
     render(<App />);
 
+    const input = await screen.findByLabelText(/Type inflected form here/i);
     const results = await screen.findByRole('region', { name: 'Analysis results' });
+    await user.type(input, 'やめとけ');
 
     await waitFor(() => {
       expect(screen.getByText('他動一')).toBeInTheDocument();
@@ -429,6 +432,8 @@ describe('App smoke tests', () => {
 
     const input = await screen.findByLabelText(/Type inflected form here/i);
     const results = screen.getByRole('region', { name: 'Analysis results' });
+
+    await user.type(input, 'やめとけ');
 
     await waitFor(() => {
       const initialHeadwords = Array.from(results.querySelectorAll('.entry-headword')).map(
